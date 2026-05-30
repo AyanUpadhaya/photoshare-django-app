@@ -1,0 +1,91 @@
+{% extends 'base.html' %} {% block content %}
+<!-- <div class="page-hero">
+  <div>
+    <p class="eyebrow">Home</p>
+    <h1>Latest posts</h1>
+    <p class="hero-copy">Catch up with the newest community updates, images, and stories.</p>
+  </div>
+  <a href="{% url 'posts:post_create' %}" class="sidebar-button">New post</a>
+</div> -->
+
+<div class="feed-layout">
+  <aside class="feed-sidebar">
+    <section class="sidebar-card">
+      <h2>Welcome back, {{ request.user.username }}</h2>
+      <p>
+        Browse the community feed and discover fresh posts from the people you
+        follow.
+      </p>
+    </section>
+
+    <section class="sidebar-card">
+      <h3>Popular tags</h3>
+      <div class="tag-list">
+        {% for tag in tags %}
+        <span class="tag-pill">#{{ tag.name }}</span>
+        {% empty %}
+        <span class="tag-muted">No tags yet.</span>
+        {% endfor %}
+      </div>
+    </section>
+  </aside>
+
+  <div class="feed-main">
+    {% if posts %} {% for post in posts %}
+    <article class="post-card insta-card">
+      <div class="insta-card-header">
+        <a
+          class="insta-user-link"
+          href="{% url 'accounts:profile' post.author.username %}"
+        >
+          <div class="insta-avatar">
+            {{ post.author.username|slice:":1"|upper }}
+          </div>
+        </a>
+        <div class="insta-card-author">
+          <a
+            class="insta-user-link"
+            href="{% url 'accounts:profile' post.author.username %}"
+          >
+            <strong>{{ post.author.username }}</strong>
+            <span>{{ post.created_at|date:'M d, Y' }}</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="post-image" href="{% url 'posts:post_detail' post.pk %}">
+        <img
+          src="{{ post.image.url }}"
+          alt="Post by {{ post.author.username }}"
+        />
+      </a>
+
+      <div class="insta-card-body">
+        <div class="insta-card-actions">
+          <button type="button">❤</button>
+          <button type="button">💬</button>
+          <button type="button">✈</button>
+        </div>
+
+        {% if post.caption %}
+        <p class="post-caption">{{ post.caption }}</p>
+        {% endif %} {% if post.tags.exists %}
+        <div class="tag-list">
+          {% for tag in post.tags.all %}
+          <span class="tag-pill">#{{ tag.name }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %} {% else %}
+    <div class="empty-state">
+      <p>No posts yet.</p>
+      <a href="{% url 'posts:post_create' %}" class="sidebar-button"
+        >Create the first post</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

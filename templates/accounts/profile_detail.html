@@ -1,0 +1,80 @@
+{% extends 'base.html' %} {% block content %}
+<div class="profile-hero">
+  <div class="profile-avatar-card">
+    {% if profile.avatar %}
+    <img
+      src="{{ profile.avatar.url }}"
+      alt="{{ profile.user.username }} avatar"
+    />
+    {% else %}
+    <div class="profile-avatar-fallback">
+      {{ profile.user.username|slice:":1"|upper }}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="profile-summary">
+    <div class="profile-header-row">
+      <div>
+        <h1>{{ profile.user.username }}</h1>
+        <p class="profile-bio-summary">
+          {{ profile.bio|default:'No bio yet.' }}
+        </p>
+      </div>
+      <div class="profile-actions">
+        {% if is_own_profile %}
+        <a href="{% url 'accounts:profile_edit' %}" class="sidebar-button"
+          >Edit profile</a
+        >
+        {% elif request.user.is_authenticated %}
+        <form
+          action="{% url 'accounts:toggle_follow' profile.user.username %}"
+          method="post"
+        >
+          {% csrf_token %}
+          <button
+            type="submit"
+            class="sidebar-button {{ is_following|yesno:'secondary,primary' }}"
+          >
+            {% if is_following %}Following{% else %}Follow{% endif %}
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div><strong>{{ posts.count }}</strong> posts</div>
+      <div><strong>{{ follower_count }}</strong> followers</div>
+      <div><strong>{{ following_count }}</strong> following</div>
+    </div>
+  </div>
+</div>
+
+<section class="profile-posts">
+  <div class="section-heading">
+    <h2>{{ profile.user.username }}'s posts</h2>
+  </div>
+  {% if posts %}
+  <div class="profile-post-grid">
+    {% for post in posts %}
+    <a class="profile-post-item" href="{% url 'posts:post_detail' post.pk %}">
+      <img
+        src="{{ post.image.url }}"
+        alt="{{ post.caption|truncatechars:25 }}"
+      />
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>This user has not posted yet.</p>
+    {% if is_own_profile %}
+    <a href="{% url 'posts:post_create' %}" class="sidebar-button"
+      >Share your first post</a
+    >
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

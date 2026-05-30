@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% block content %}
+<div class="profile-edit-shell">
+  <div class="section-heading">
+    <h1>Edit profile</h1>
+    <p>Update your avatar, bio, and email address.</p>
+  </div>
+
+  <form
+    method="post"
+    enctype="multipart/form-data"
+    class="auth-form profile-edit-form"
+  >
+    {% csrf_token %} {% if form.non_field_errors %}
+    <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="form-row">
+      {{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.avatar.label_tag }} {{ form.avatar }} {{ form.avatar.errors }}
+    </div>
+
+    <div class="form-row">
+      {{ form.bio.label_tag }} {{ form.bio }} {{ form.bio.errors }}
+    </div>
+
+    <button type="submit" class="sidebar-button">Save profile</button>
+  </form>
+</div>
+{% endblock %}

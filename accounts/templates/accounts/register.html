@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block content %}
+<h2>Register</h2>
+<form method="post" class="auth-form">
+  {% csrf_token %} {% if form.non_field_errors %}
+  <div class="form-errors">{{ form.non_field_errors }}</div>
+  {% endif %}
+  <div class="form-row">
+    {{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}
+  </div>
+  <div class="form-row">
+    {{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}
+  </div>
+  <div class="form-row">
+    {{ form.password1.label_tag }} {{ form.password1 }} {{
+    form.password1.errors}}
+  </div>
+  <div class="form-row">
+    {{ form.password2.label_tag }} {{ form.password2 }} {{
+    form.password2.errors}}
+  </div>
+  <button type="submit">Sign Up</button>
+</form>
+<p>Already have an account? <a href="{% url 'accounts:login' %}">Login</a>.</p>
+{% endblock %}

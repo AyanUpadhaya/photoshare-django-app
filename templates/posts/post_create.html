@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Create a New Post</h1>
+<form method="post" enctype="multipart/form-data" class="post-form">
+  {% csrf_token %}
+  <div class="form-row">
+    {{ form.image.label_tag }} {{ form.image }} {% if form.image.errors %}
+    <div class="field-errors">{{ form.image.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-row">
+    {{ form.caption.label_tag }} {{ form.caption }} {% if form.caption.errors %}
+    <div class="field-errors">{{ form.caption.errors }}</div>
+    {% endif %}
+  </div>
+
+  <div class="form-row">
+    {{ form.tags.label_tag }} {{ form.tags }} {% if form.tags.errors %}
+    <div class="field-errors">{{ form.tags.errors }}</div>
+    {% endif %}
+  </div>
+
+  <button type="submit">Publish post</button>
+</form>
+<p><a href="{% url 'posts:post_list' %}">Back to posts</a></p>
+{% endblock %}
